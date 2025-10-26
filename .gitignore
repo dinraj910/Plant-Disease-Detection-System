@@ -1,0 +1,95 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# Model Files (large files - use Git LFS or download separately)
+*.keras
+*.h5
+*.pb
+*.ckpt
+*.weights
+
+# Dataset (too large for git)
+dataset/
+data/
+*.zip
+plantdisease.zip
+
+# Kaggle
+kaggle.json
+.kaggle/
+
+# Uploaded Images
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Environment Variables
+.env
+.env.local
+
+# Temporary Files
+temp/
+tmp/
+*.tmp
+*.bak
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Documentation Build
+docs/_build/
+
+# Generated Files
+*.png
+*.jpg
+*.jpeg
+!sample_images.png
+!training_history.png
