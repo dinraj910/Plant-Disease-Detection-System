@@ -23,7 +23,7 @@ print("="*70)
 # Load model
 model = None
 try:
-    model = load_model('plant_disease_model.keras')
+    model = load_model('models/plant_disease_model.keras')
     print("✅ Successfully loaded: plant_disease_model.keras")
     print(f"✅ Model ready for predictions")
 except FileNotFoundError:
@@ -37,9 +37,28 @@ except FileNotFoundError:
     print("="*70 + "\n")
     raise RuntimeError("Cannot start app without model file")
 except Exception as e:
-    print(f"❌ Error loading model: {str(e)[:150]}")
-    print("\n📝 The model file may be corrupted. Please retrain using:")
-    print("   Plant_Disease_Training_Professional.ipynb")
+    error_msg = str(e)
+    print(f"❌ Error loading model: {error_msg[:150]}")
+    
+    if "225, 225, 1" in error_msg or "expected axis -1" in error_msg:
+        print("\n" + "="*70)
+        print("🚨 CORRUPTED KERAS CACHE DETECTED!")
+        print("="*70)
+        print("\n📝 YOUR MODEL WAS TRAINED WITH CORRUPTED IMAGENET WEIGHTS")
+        print("\n✅ SOLUTION:")
+        print("   1. Run: python fix_keras_cache.py  (already done!)")
+        print("   2. Go to Google Colab")
+        print("   3. Open Plant_Disease_Training_Professional.ipynb")
+        print("   4. Runtime → Restart runtime")
+        print("   5. Run all cells again")
+        print("   6. Download the NEW plant_disease_model.keras")
+        print("   7. Replace the model file and run this app again")
+        print("\n💡 The corrupted cache has been cleaned.")
+        print("   Next training will download fresh ImageNet weights!")
+    else:
+        print("\n📝 The model file may be corrupted. Please retrain using:")
+        print("   Plant_Disease_Training_Professional.ipynb")
+    
     print("="*70 + "\n")
     raise RuntimeError("Cannot start app with corrupted model")
 
